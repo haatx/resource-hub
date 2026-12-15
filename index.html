@@ -717,7 +717,7 @@
 --------------------------------------------------------------------------- */
 /* The one hand-maintained value on the page. Everything else is derived
    from RESOURCES. Update this at each publish. */
-const UPDATED = "October 2026";
+const UPDATED = "December 2026";
 
 const STATUS = {
   Public:        {label:"Public",        color:"var(--cyan)"},
@@ -734,12 +734,19 @@ const RESOURCES = [
    link:"Fresh-Arts-2021-artist-survey-summary-and-results.pdf", linkType:"pdf",
    updated:"", steward:"Fresh Arts"},
 
-  {title:"2026 Greater Houston Artist Survey", author:"Fresh Arts · SMU DataArts", year:2026, access:"Upcoming", longitudinal:"Yes",
-   population:"Houston artists", methods:"Survey",
-   summary:"An upcoming follow-up to the 2021 artist survey, examining career sustainability and artists' evolving needs, with direct comparison to the prior wave.",
-   finding:"Analysis in progress.",
-   link:"", linkType:"soon",
+  {title:"2026 Greater Houston Artist Survey", author:"Fresh Arts · SMU DataArts", year:2026, access:"Public", longitudinal:"Yes",
+   population:"Working artists in Greater Houston", methods:"Survey",
+   summary:"Fresh Arts' second survey of Houston-area artists, run with SMU DataArts in early 2026. Based on responses from 1,008 working artists in seven counties, it covers income, the supports artists have used and still need, creative space, health insurance, and whether a long-term arts career here is sustainable.",
+   finding:"52% of responding artists believe a long-term arts career in Greater Houston is sustainable, and 8% say it's very sustainable.",
+   link:"https://files.haatx.com/docs/research/data/Greater-Houston-Artists-Study-2026-FreshArts.pdf", linkType:"pdf",
    updated:"", steward:"Fresh Arts, with SMU DataArts"},
+
+  {title:"2026 Greater Houston Artist Survey: Data Dashboard", author:"Fresh Arts · SMU DataArts", year:2026, access:"Public", longitudinal:"N/A",
+   population:"Working artists in Greater Houston", methods:"Interactive dashboard and map",
+   summary:"The interactive companion to the 2026 Greater Houston Artist Survey. Compare results by artistic genre, race and ethnicity, generation, or geography, and map selected measures by the ZIP codes where artists live or work, with overlays for counties, commissioner precincts, Houston city limits, and cultural districts.",
+   finding:"",
+   link:"https://januaryadvisors.shinyapps.io/houston-artists-study/", linkType:"external",
+   updated:"", steward:"Fresh Arts, with SMU DataArts; built by January Advisors"},
 
   {title:"A Guide to Promoting Statewide Strategies in the Arts and Health", author:"National Assembly of State Arts Agencies", year:2026, access:"Public", longitudinal:"No",
    population:"National and state", methods:"Guide",
@@ -1020,6 +1027,7 @@ const TAGS = {
   "Engaged by the Arts: Houston Demographics & Audience Opportunity":         {focus:["Artists and workforce","Audiences and public"], methods:["Survey","Data analysis"], place:["Greater Houston"], format:["Report"]},
   "Financial and Operational Profile of the Nonprofit Arts Sector in Houston, TX": {focus:["Organizations","Cross-city and national"], methods:["Data analysis"], place:["City of Houston"], format:["Dashboard or explorer","Report"]},
   "2026 Greater Houston Artist Survey":                                       {focus:["Artists and workforce"], methods:["Survey"], place:["Greater Houston"], format:["Report"]},
+  "2026 Greater Houston Artist Survey: Data Dashboard":                       {focus:["Artists and workforce"], methods:["Survey","Mapping"], place:["Greater Houston"], format:["Dashboard or explorer","Map"]},
   "HAA Grants and Panels Dashboard":                                          {focus:["Organizations"], methods:["Data analysis"], place:["City of Houston"], format:["Dashboard or explorer"]},
   "Houston Events Calendar":                                                  {focus:["Audiences and public"], methods:["Community submissions"], place:["Greater Houston"], format:["Directory or calendar"]},
   "Houston Map of Local Government-Supported Arts Activities":                {focus:["Organizations","Audiences and public"], methods:["Mapping"], place:["City of Houston"], format:["Map"]},
@@ -1577,9 +1585,9 @@ if((activeDims().length || queryRaw) && !location.hash){
     {title:"Arts & Economic Prosperity 6",
      fig:"Arts organizations and audiences generated $1.4 billion in spending across Greater Houston.",
      credit:"Americans for the Arts | AEP6"},
-    {title:"2021 Greater Houston Artist Survey",
-     fig:"73% of local artists define success as having the time, space, and resources to make art.",
-     credit:"Fresh Arts | 2022 GHAS Report"}
+    {title:"2026 Greater Houston Artist Survey",
+     fig:"52% of local artists surveyed believe a long-term arts career in Greater Houston is sustainable.",
+     credit:"Fresh Arts | 2026 Artist Survey"}
   ];
   const statsEl = document.getElementById('introStats');
   FEATURED.forEach(f=>{
