@@ -560,7 +560,8 @@ ok(E.keepBands('0-20%') === '<span class="nw">0-20%</span>', 'keepBands: 0-20%')
 ok(fs.readFileSync(build.CSV, 'utf8') === build.buildCSV(D), 'data/smu-houston-profile.csv is stale: run node scripts/build-smu-profile.js');
 ok(fs.readFileSync(build.INVENTORY, 'utf8') === build.buildInventory(D), 'docs/smu-houston-profile-inventory.md is stale: run node scripts/build-smu-profile.js');
 for(const f of ['index.html', 'explore.html', 'data/smu-houston-profile.js', 'data/smu-houston-summaries.js', 'data/smu-houston-profile.csv',
-  'docs/smu-houston-profile-inventory.md', 'docs/explorer.md', 'scripts/build-smu-profile.js', 'scripts/check-explorer.js']){
+  'docs/smu-houston-profile-inventory.md', 'docs/explorer.md', 'scripts/build-smu-profile.js', 'scripts/check-explorer.js',
+  'scripts/check-release.js']){
   const p = path.join(ROOT, f);
   if(!fs.existsSync(p)) { ok(false, `${f} missing`); continue; }
   const s = fs.readFileSync(p, 'utf8');
