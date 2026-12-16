@@ -1,0 +1,5 @@
+# Development files stay in the repository and are left off the published site.
+exclude:
+  - scripts
+  - docs
+  - README.md
