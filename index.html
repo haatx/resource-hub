@@ -369,6 +369,12 @@
      off, rows show at once instead of staying invisible. */
   .item{border-bottom:1px solid var(--hair);animation:rise .5s var(--ease) both}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  /* The row a link opened the page on (#r-<slug>) fades in where it rests
+     instead. The browser aims its jump to the hash at the row as drawn, and
+     a row still drawn 14px low would land 14px out. The landing script adds
+     the class to that one row, on that first render only. */
+  .item.linked{animation-name:settle}
+  @keyframes settle{from{opacity:0}}
 
   .row{
     width:100%;background:transparent;border:0;cursor:pointer;text-align:left;
@@ -1477,33 +1483,63 @@ render();
    hash opens at the directory, where #directory would land, instead of on the
    hero. The address bar is left as it is. Focus moves there too, so keyboard
    and screen-reader users start from the directory; the tabindex goes once
-   focus leaves. The jump runs a frame later, after the intro has filled in
-   above, and again once fonts have loaded unless the visitor has moved.
-   "Moved" is any wheel, touch, key, or pointer input, or any scroll that
-   leaves the directory somewhere other than where the last jump put it
-   (a screen reader, find in page). The script's own jump, and the browser
-   holding the directory in place while fonts swap, both leave it there. */
-if((activeDims().length || queryRaw) && !location.hash){
+   focus leaves.
+   A link to one record (#r-<slug>) lands on its row the same way, with focus
+   left where the browser puts it for a hash. Below 1100px the row stops just
+   under the sticky filter bar rather than behind it. The browser jumps to the
+   hash too, before or after the script and again as the page settles, so the
+   row is set up for its jumps to land in the same place: it doesn't rise
+   (.item.linked), its scroll margin is the bar's height plus the half pixel
+   the browser can lose rounding the scroll position, and until the page has
+   loaded scroll-behavior stays auto, so each of those is a jump and not a
+   glide whose steps would look like the visitor scrolling.
+   The jump runs a frame later, after the intro has filled in above, and
+   again once fonts have loaded unless the visitor has moved. "Moved" is any
+   wheel, touch, key, or pointer input, or any scroll that leaves the target
+   somewhere other than where the last jump put it (a screen reader, find in
+   page). The script's own jump, and the browser holding the target in place
+   while fonts swap, both leave it there. */
+const hashRow = location.hash.startsWith('#r-') && document.getElementById(location.hash.slice(1));
+const landOn = hashRow && list.contains(hashRow) ? hashRow
+  : (activeDims().length || queryRaw) && !location.hash ? document.getElementById('directory') : null;
+if(landOn){
   const dir = document.getElementById('directory');
+  const bar = document.getElementById('controls');
   const root = document.documentElement;
   let moved = false, landedTop = null;
+  /* the bar's height where it spans the row, nothing where it is the rail
+     beside it (1100px and up) */
+  const setRowMargin = ()=>{
+    const b = bar.getBoundingClientRect(), r = landOn.getBoundingClientRect();
+    landOn.style.scrollMarginTop = (b.left < r.right && b.right > r.left ? b.height : 0) + 0.5 + 'px';
+  };
+  if(landOn!==dir){
+    landOn.classList.add('linked');
+    setRowMargin();
+    root.style.scrollBehavior = 'auto';
+    addEventListener('load', ()=>requestAnimationFrame(()=>{ root.style.scrollBehavior = ''; }), {once:true});
+  }
   const land = ()=>{
     if(moved) return;
+    if(landOn!==dir) setRowMargin();
+    const behavior = root.style.scrollBehavior;
     root.style.scrollBehavior = 'auto';   /* jump, don't glide */
-    dir.scrollIntoView({block:'start'});
-    root.style.scrollBehavior = '';
-    landedTop = dir.getBoundingClientRect().top;
+    landOn.scrollIntoView({block:'start'});
+    root.style.scrollBehavior = behavior;
+    landedTop = landOn.getBoundingClientRect().top;
   };
   ['wheel','touchstart','keydown','pointerdown'].forEach(t=>
     addEventListener(t, ()=>{ moved = true; }, {once:true, passive:true}));
   addEventListener('scroll', ()=>{
-    if(landedTop!==null && Math.abs(dir.getBoundingClientRect().top - landedTop) > 1) moved = true;
+    if(landedTop!==null && Math.abs(landOn.getBoundingClientRect().top - landedTop) > 1) moved = true;
   }, {passive:true});
   requestAnimationFrame(()=>{
     land();
-    dir.setAttribute('tabindex','-1');
-    dir.focus({preventScroll:true});
-    dir.addEventListener('blur', ()=>dir.removeAttribute('tabindex'), {once:true});
+    if(landOn===dir){
+      dir.setAttribute('tabindex','-1');
+      dir.focus({preventScroll:true});
+      dir.addEventListener('blur', ()=>dir.removeAttribute('tabindex'), {once:true});
+    }
     if(document.fonts) document.fonts.ready.then(land);
     addEventListener('load', land, {once:true});
   });
