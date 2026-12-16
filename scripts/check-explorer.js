@@ -376,7 +376,7 @@ for(const w of D.views){
     TOKEN.lastIndex = 0;
     ok(Array.isArray(s.claims), `${where}: claims missing`);
     (s.claims || []).forEach(c=>claim(c, w.id, where));
-    /* approved in the build brief: no commentary on Visual Arts' earned share */
+    /* no commentary on Visual Arts' earned share */
     if(w.id === 'visual') ok(!/earned_vs_contributed/.test(s.lead + s.why), `${where}: comments on the earned share`);
   }
 }
